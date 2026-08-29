@@ -1550,6 +1550,202 @@
       .completion-card { border-radius: 28px; }
     }
 
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+    }
+
+    .login-layout {
+      width: min(980px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.75fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .login-intro { padding: 28px 8px; }
+    .login-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+    .login-brand .brand-mark { width: 52px; height: 52px; font-size: 1.1rem; }
+    .login-brand strong { font-size: 1.05rem; }
+    .login-intro > p { max-width: 580px; margin: 0; color: var(--cp-text-muted); font-size: 1rem; line-height: 1.7; }
+
+    .login-card {
+      padding: 26px;
+      border: 1px solid var(--lg-rim);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at var(--lg-x) var(--lg-y), var(--lg-specular) 0%, transparent 38%),
+        linear-gradient(145deg, var(--lg-regular-a), var(--lg-regular-b));
+      -webkit-backdrop-filter: blur(32px) saturate(175%) brightness(1.03);
+      backdrop-filter: blur(32px) saturate(175%) brightness(1.03);
+      box-shadow: inset 0 1px 0 var(--lg-specular), inset 0 -1px 0 var(--lg-rim-low), var(--lg-shadow);
+    }
+
+    .login-card h2 { margin: 4px 0 8px; font-size: 1.45rem; }
+    .login-card > p { margin: 0 0 20px; color: var(--cp-text-muted); font-size: 0.78rem; line-height: 1.55; }
+    .persona-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+    .persona-option {
+      min-height: 92px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--cp-border);
+      border-radius: 18px;
+      background: var(--lg-content-soft);
+      color: var(--cp-text);
+      cursor: pointer;
+      text-align: left;
+    }
+    .persona-option[aria-pressed="true"] { border-color: var(--cp-link); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cp-link) 12%, transparent); }
+    .persona-avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 0.7rem; font-weight: 850; }
+    .persona-option strong { display: block; }
+    .login-form { display: grid; gap: 14px; }
+    .login-form label { display: grid; gap: 6px; color: var(--cp-text-muted); font-size: 0.7rem; font-weight: 750; }
+    .login-form input { width: 100%; min-height: 44px; padding: 10px 12px; }
+    .login-error { min-height: 18px; margin: 0; color: var(--cp-danger); font-size: 0.7rem; font-weight: 750; }
+    .login-submit { width: 100%; min-height: 44px; }
+    .session-chip::before { background: var(--cp-link); }
+    .sign-out-button { white-space: nowrap; }
+    .resume-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+
+    .cv-dialog {
+      position: relative;
+      z-index: 81;
+      width: min(920px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid var(--lg-rim);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at var(--lg-x) var(--lg-y), var(--lg-specular) 0%, transparent 38%),
+        linear-gradient(145deg, var(--lg-regular-a), var(--lg-regular-b));
+      -webkit-backdrop-filter: blur(32px) saturate(175%) brightness(1.03);
+      backdrop-filter: blur(32px) saturate(175%) brightness(1.03);
+      box-shadow: inset 0 1px 0 var(--lg-specular), inset 0 -1px 0 var(--lg-rim-low), var(--lg-shadow);
+    }
+
+    .cv-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+    .cv-dialog-header h2 { margin: 3px 0 4px; font-size: 1.3rem; }
+    .cv-dialog-header p:last-child { margin: 0; color: var(--cp-text-muted); font-size: 0.72rem; }
+    .cv-document { padding: 34px 38px; border: 1px solid #d9dee6; border-radius: 18px; background: #ffffff; color: #172033; box-shadow: 0 12px 30px rgba(28, 43, 66, 0.1); }
+    .cv-name-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 2px solid #172033; }
+    .cv-name-row h3 { margin: 0 0 5px; font-size: 1.7rem; }
+    .cv-name-row p { margin: 0; color: #40516b; font-size: 0.82rem; }
+    .cv-file-badge { padding: 6px 9px; border-radius: 8px; background: #eef5fc; color: #0a67b5; font-size: 0.64rem; font-weight: 800; white-space: nowrap; }
+    .cv-contact { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: #53627a; font-size: 0.68rem; }
+    .cv-section { margin-top: 24px; }
+    .cv-section h4 { margin: 0 0 10px; color: #0a67b5; font-size: 0.7rem; letter-spacing: 0; text-transform: uppercase; }
+    .cv-section > p { margin: 0; font-size: 0.76rem; line-height: 1.6; }
+    .cv-skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cv-skill-list span { padding: 5px 8px; border: 1px solid #d8e3ef; border-radius: 7px; background: #f4f8fc; color: #31445f; font-size: 0.65rem; font-weight: 700; }
+    .cv-role { margin-top: 16px; }
+    .cv-role:first-of-type { margin-top: 0; }
+    .cv-role-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 7px; }
+    .cv-role-head strong { font-size: 0.8rem; }
+    .cv-role-head span { color: #627087; font-size: 0.66rem; }
+    .cv-role-heading span { display: block; margin-top: 3px; }
+    .cv-role-summary { margin: 0 0 9px; color: #52617a; font-size: 0.68rem; line-height: 1.5; }
+    .cv-role ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
+    .cv-role li { font-size: 0.7rem; line-height: 1.5; }
+    .cv-impact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .cv-impact { padding: 10px; border: 1px solid #d8e3ef; border-radius: 10px; background: #f4f8fc; }
+    .cv-impact strong { display: block; color: #0a67b5; font-size: 1rem; }
+    .cv-impact span { display: block; margin-top: 3px; color: #52617a; font-size: 0.6rem; line-height: 1.35; }
+    .cv-expertise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .cv-expertise { padding: 11px; border-left: 3px solid #0a67b5; background: #f7f9fc; }
+    .cv-expertise strong { display: block; margin-bottom: 5px; font-size: 0.68rem; }
+    .cv-expertise span { color: #52617a; font-size: 0.63rem; line-height: 1.45; }
+    .cv-education { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 11px 0; border-top: 1px solid #e3e8ef; }
+    .cv-education strong { display: block; font-size: 0.72rem; }
+    .cv-education span, .cv-education p { color: #52617a; font-size: 0.63rem; line-height: 1.45; }
+    .cv-education p { margin: 5px 0 0; }
+    .cv-footer { margin: 24px 0 0; padding-top: 12px; border-top: 1px solid #d8e3ef; color: #6b778c; font-size: 0.6rem; line-height: 1.45; }
+
+    .internal-ingestion { margin-bottom: 18px; padding: 16px 0 18px; border-top: 1px solid var(--cp-border); border-bottom: 1px solid var(--cp-border); }
+    .internal-ingestion .internal-panel-heading { margin-bottom: 12px; }
+    .internal-ingestion .internal-panel-heading p { max-width: 720px; }
+    .ingestion-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .ingestion-status { min-width: 0; padding: 13px; border: 1px solid var(--cp-border); border-radius: 14px; background: var(--lg-content-soft); }
+    .ingestion-status span { display: block; color: var(--cp-link); font-size: 0.62rem; font-weight: 850; }
+    .ingestion-status strong { display: block; margin-top: 5px; font-size: 0.76rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .ingestion-status small { display: block; margin-top: 5px; color: var(--cp-text-muted); font-size: 0.62rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .ingestion-note { margin: 10px 0 0; color: var(--cp-text-muted); font-size: 0.66rem; line-height: 1.5; }
+
+    .interview-dialog {
+      position: relative;
+      z-index: 81;
+      width: min(820px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 28px;
+      border: 1px solid var(--lg-rim);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at var(--lg-x) var(--lg-y), var(--lg-specular) 0%, transparent 38%),
+        linear-gradient(145deg, var(--lg-regular-a), var(--lg-regular-b));
+      -webkit-backdrop-filter: blur(32px) saturate(175%) brightness(1.03);
+      backdrop-filter: blur(32px) saturate(175%) brightness(1.03);
+      box-shadow: inset 0 1px 0 var(--lg-specular), inset 0 -1px 0 var(--lg-rim-low), var(--lg-shadow);
+    }
+
+    .interview-dialog h2 { max-width: 650px; margin: 5px 0 8px; font-size: 1.55rem; }
+    .interview-lead { max-width: 690px; margin: 0; color: var(--cp-text-muted); font-size: 0.78rem; line-height: 1.55; }
+    .unlock-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 20px 0; }
+    .unlock-stage { padding: 11px; border: 1px solid var(--cp-border); border-radius: 14px; background: var(--lg-content-soft); }
+    .unlock-stage span { display: block; color: var(--cp-text-muted); font-size: 0.58rem; font-weight: 800; }
+    .unlock-stage strong { display: block; margin-top: 4px; font-size: 0.72rem; }
+    .unlock-stage.complete strong { color: var(--cp-success); }
+    .unlock-stage.active { border-color: color-mix(in srgb, var(--cp-link) 48%, var(--cp-border)); }
+    .unlock-stage.active strong { color: var(--cp-link); }
+    .interview-question-list { display: grid; gap: 10px; }
+    .interview-question { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; padding: 14px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--lg-content-soft); }
+    .question-number { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 0.7rem; font-weight: 900; }
+    .question-content span { display: block; color: var(--cp-link); font-size: 0.62rem; font-weight: 850; }
+    .question-content strong { display: block; margin-top: 4px; font-size: 0.82rem; line-height: 1.45; }
+    .question-content p { margin: 7px 0 0; color: var(--cp-text-muted); font-size: 0.66rem; line-height: 1.45; }
+    .interview-unlock-note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--cp-link); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--cp-link) 7%, var(--cp-surface)); color: var(--cp-text-muted); font-size: 0.7rem; line-height: 1.5; }
+    .interview-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    @media (max-width: 780px) {
+      .login-layout { grid-template-columns: 1fr; gap: 18px; }
+      .login-intro { padding: 0 4px; }
+      .login-brand { margin-bottom: 22px; }
+      .login-intro > p { font-size: 0.84rem; }
+      .cv-dialog { padding: 18px; }
+      .interview-dialog { padding: 20px; }
+      .cv-document { padding: 26px 22px; }
+      .ingestion-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cv-impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cv-expertise-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .login-screen { place-items: start center; padding: 16px 12px; }
+      .login-layout { gap: 10px; }
+      .login-brand { margin-bottom: 12px; }
+      .login-brand .brand-mark { width: 44px; height: 44px; }
+      .login-intro > p:last-child { display: none; }
+      .login-card { padding: 20px 16px; border-radius: 24px; }
+      .persona-selector { grid-template-columns: 1fr 1fr; }
+      .session-chip { display: none; }
+      .sign-out-button { padding: 7px 10px; }
+      .evidence-summary { align-items: stretch; flex-direction: column; }
+      .resume-actions { justify-content: stretch; }
+      .resume-actions button { flex: 1 1 auto; }
+      .cv-name-row, .cv-role-head { flex-direction: column; }
+      .cv-contact { flex-direction: column; }
+      .cv-education { flex-direction: column; gap: 6px; }
+      .ingestion-summary-grid { grid-template-columns: 1fr; }
+      .unlock-track { grid-template-columns: 1fr; }
+      .interview-actions { flex-direction: column-reverse; }
+      .interview-actions button { width: 100%; }
+    }
+
     html[data-capture="true"] *,
     html[data-capture="true"] *::before,
     html[data-capture="true"] *::after {
@@ -1567,7 +1763,41 @@
   </style>
 </head>
 <body>
-  <header class="app-header">
+  <section class="login-screen" id="loginScreen" aria-label="CareerCrafter AI sign in">
+    <div class="login-layout">
+      <div class="login-intro">
+        <div class="login-brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <strong>CareerCrafter AI</strong>
+        </div>
+        <p class="eyebrow">Evidence-grounded career preparation</p>
+        <p>Candidates build applications from verified experience. FuturePath administrators inspect the evidence, AI trace, and review controls behind them.</p>
+      </div>
+      <div class="login-card">
+        <p class="eyebrow">Welcome back</p>
+        <h2>Choose your workspace</h2>
+        <p>Select your role and sign in to continue.</p>
+        <div class="persona-selector" role="group" aria-label="Choose login role">
+          <button class="persona-option" type="button" data-login-role="candidate" aria-pressed="true">
+            <span class="persona-avatar" aria-hidden="true">C</span>
+            <strong>Candidate login</strong>
+          </button>
+          <button class="persona-option" type="button" data-login-role="admin" aria-pressed="false">
+            <span class="persona-avatar" aria-hidden="true">A</span>
+            <strong>FuturePath admin login</strong>
+          </button>
+        </div>
+        <form class="login-form" id="loginForm" novalidate>
+          <label for="loginId">User ID<input id="loginId" name="username" type="text" autocomplete="username" required></label>
+          <label for="loginPassword">Password<input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="*****" required></label>
+          <p class="login-error" id="loginError" role="alert"></p>
+          <button class="primary-button login-submit" id="loginSubmitButton" type="submit">Sign in as candidate</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <header class="app-header hidden" id="appHeader">
     <div class="header-inner">
       <div class="brand" aria-label="CareerCrafter AI">
         <div class="brand-mark" aria-hidden="true">C</div>
@@ -1575,16 +1805,14 @@
       </div>
       <div class="header-status">
         <span class="status-chip demo"><span class="demo-label-wide">Interactive prototype · simulated AI</span><span class="demo-label-short">Simulated AI demo</span></span>
-        <div class="view-switch" role="group" aria-label="Switch product view">
-          <button class="view-switch-button" type="button" data-view-mode="candidate" aria-pressed="true">Candidate</button>
-          <button class="view-switch-button" type="button" data-view-mode="internal" aria-pressed="false">Internal review</button>
-        </div>
+        <span class="status-chip session-chip" id="sessionRoleLabel">Candidate · Elena</span>
+        <button class="small-button sign-out-button" id="signOutButton" type="button">Sign out</button>
         <div class="avatar" id="headerProfileAvatar" aria-label="Elena Rostova profile">ER</div>
       </div>
     </div>
   </header>
 
-  <main class="page-shell">
+  <main class="page-shell hidden" id="appShell">
     <div id="candidateSurface">
     <section class="profile-strip" aria-labelledby="profile-title">
       <div class="profile-primary">
@@ -1617,7 +1845,7 @@
       </button>
       <button class="progress-step" type="button" data-progress-step="4" data-state="locked" disabled>
         <span class="progress-number"><span>4</span></span>
-        <span class="progress-copy"><strong>Review</strong><span>Check and approve</span></span>
+        <span class="progress-copy"><strong>Review</strong><span>Check and submit</span></span>
       </button>
     </nav>
 
@@ -1643,7 +1871,10 @@
               <p>Paste the job description. We’ll match it with your verified experience and show what fits, what may transfer, and what is missing.</p>
               <div class="evidence-summary">
                 <div><strong>Your resume is ready</strong><span id="profileEvidenceSummary">5 verified achievements found</span></div>
-                <button class="source-link" id="viewEvidenceButton" type="button">View my experience</button>
+                <div class="resume-actions">
+                  <button class="small-button" id="viewCvButton" type="button">View uploaded CV</button>
+                  <button class="source-link" id="viewEvidenceButton" type="button">View my experience</button>
+                </div>
               </div>
               <div class="grounding-rule">
                 <strong>Your experience stays accurate</strong>
@@ -1661,7 +1892,7 @@
               </div>
               <div class="form-field">
                 <label for="jobTitle">Company and role</label>
-                <input id="jobTitle" type="text" autocomplete="off" value="Senior Backend Engineer - Monzo Bank">
+                <input id="jobTitle" type="text" autocomplete="off">
               </div>
               <div class="form-field">
                 <label for="jobDescription">Job description</label>
@@ -1766,7 +1997,7 @@
           <span class="journey-step-number" aria-hidden="true">04</span>
           <div class="journey-heading">
             <p class="eyebrow">Review</p>
-            <h2 id="step4Title">Check and approve your application</h2>
+            <h2 id="step4Title">Check and submit your application</h2>
             <span class="journey-summary" id="step4Summary">Final checks and optional coach review</span>
           </div>
           <div class="journey-header-action">
@@ -1778,24 +2009,24 @@
           <div class="candidate-checks" aria-label="Application checks">
             <article class="candidate-check"><span class="candidate-check-mark" aria-hidden="true">✓</span><strong>Based on your resume</strong><p id="candidateGroundingCheck">Every suggested achievement comes from your verified experience.</p></article>
             <article class="candidate-check"><span class="candidate-check-mark" aria-hidden="true">✓</span><strong>Unsupported skills left out</strong><p id="candidateGapCheck">Anything we could not verify was kept out of your application.</p></article>
-            <article class="candidate-check"><span class="candidate-check-mark" aria-hidden="true">✓</span><strong>You stay in control</strong><p>Review every edit, request a coach when needed, and approve the final wording yourself.</p></article>
+            <article class="candidate-check"><span class="candidate-check-mark" aria-hidden="true">✓</span><strong>You stay in control</strong><p>Review every edit, request a coach when needed, and submit the final application yourself.</p></article>
           </div>
 
           <section class="coach-module" aria-labelledby="coachReviewTitle">
             <div>
               <h3 id="coachReviewTitle">Optional coach review</h3>
-              <p>Ask a FuturePath coach to check factual accuracy and tone before you finalize this application.</p>
+              <p>Ask a FuturePath coach to check factual accuracy and tone before you submit this application.</p>
               <p class="coach-state" id="coachState" role="status">Not yet requested</p>
             </div>
             <div class="review-actions">
               <button class="small-button emphasis" id="requestCoachButton" type="button">Request coach review</button>
-              <button class="small-button hidden" id="candidateApproveButton" type="button">Candidate final approval</button>
+              <button class="small-button hidden" id="candidateApproveButton" type="button">Submit application</button>
             </div>
           </section>
 
           <div class="journey-actions">
-            <button class="small-button" type="button" data-go-step="3">Back to my drafts</button>
-            <span class="journey-actions-copy">Nothing is submitted automatically.</span>
+            <button class="small-button" id="backToDraftsButton" type="button" data-go-step="3">Back to my drafts</button>
+            <span class="journey-actions-copy" id="submissionBoundaryCopy">Nothing is submitted automatically.</span>
           </div>
         </div>
       </section>
@@ -1837,11 +2068,11 @@
 
       <div class="internal-workspace">
         <div class="internal-tabs" role="tablist" aria-label="Internal review views">
-          <button class="internal-tab" id="coachReviewTab" type="button" role="tab" aria-selected="true" aria-controls="coachReviewPanel" data-internal-tab="coach">Coach review</button>
-          <button class="internal-tab" id="aiOperationsTab" type="button" role="tab" aria-selected="false" aria-controls="aiOperationsPanel" data-internal-tab="operations">AI operations</button>
+          <button class="internal-tab" id="aiOperationsTab" type="button" role="tab" aria-selected="true" aria-controls="aiOperationsPanel" data-internal-tab="operations">AI operations</button>
+          <button class="internal-tab" id="coachReviewTab" type="button" role="tab" aria-selected="false" aria-controls="coachReviewPanel" data-internal-tab="coach">Coach review</button>
         </div>
 
-        <section class="internal-panel" id="coachReviewPanel" role="tabpanel" aria-labelledby="coachReviewTab">
+        <section class="internal-panel hidden" id="coachReviewPanel" role="tabpanel" aria-labelledby="coachReviewTab">
           <div class="internal-panel-heading">
             <div><h2>Claim verification queue</h2><p>Generated wording mapped to the exact candidate evidence a coach must verify.</p></div>
             <button class="small-button" id="internalRunAnalysisButton" type="button">Run selected scenario</button>
@@ -1868,8 +2099,15 @@
           </div>
         </section>
 
-        <section class="internal-panel hidden" id="aiOperationsPanel" role="tabpanel" aria-labelledby="aiOperationsTab">
+        <section class="internal-panel" id="aiOperationsPanel" role="tabpanel" aria-labelledby="aiOperationsTab">
           <div class="internal-panel-heading"><div><h2>RAG trace and responsible-AI gates</h2><p>Internal evidence for ingestion, retrieval, grounding, abstention, and candidate isolation.</p></div></div>
+          <section class="internal-ingestion" aria-labelledby="cvIngestionTitle">
+            <div class="internal-panel-heading">
+              <div><p class="eyebrow">Internal processing status</p><h3 id="cvIngestionTitle">CV evidence preparation</h3><p>A concise readiness check for the selected candidate's source document.</p></div>
+              <span class="review-gate">Admin only</span>
+            </div>
+            <div id="cvIngestionTrace"></div>
+          </section>
           <div class="gate-grid" id="gateGrid"></div>
           <section id="sourcesPanel" aria-labelledby="sourcesTitle">
             <h3 class="subheading" id="sourcesTitle">How the prototype reached this result</h3>
@@ -1892,7 +2130,7 @@
         <div>
           <p class="eyebrow" id="evidenceDrawerEyebrow">Verified experience</p>
           <h2 id="evidenceDrawerTitle">Elena's verified experience</h2>
-          <p>Only confirmed records are eligible for factual claims.</p>
+          <p id="evidenceDrawerDescription">Only confirmed records are eligible for factual claims.</p>
         </div>
         <button class="icon-button" id="closeEvidenceButton" type="button" aria-label="Close evidence drawer">×</button>
       </div>
@@ -1900,32 +2138,65 @@
     </aside>
   </div>
 
+  <div class="completion-overlay hidden" id="cvOverlay">
+    <section class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cvDialogTitle" aria-describedby="cvDialogDescription">
+      <div class="cv-dialog-header">
+        <div>
+          <p class="eyebrow">Uploaded source document</p>
+          <h2 id="cvDialogTitle">Elena's CV</h2>
+          <p id="cvDialogDescription">Synthetic demo CV · the career history CareerCrafter uses to tailor Elena's application.</p>
+        </div>
+        <button class="icon-button" id="closeCvButton" type="button" aria-label="Close uploaded CV">×</button>
+      </div>
+      <article class="cv-document" id="cvDocument"></article>
+    </section>
+  </div>
+
   <div class="completion-overlay hidden" id="completionOverlay">
     <div class="celebration-burst" id="celebrationBurst" aria-hidden="true"></div>
     <section class="completion-card" role="dialog" aria-modal="true" aria-labelledby="completionTitle" aria-describedby="completionDescription">
-      <button class="icon-button completion-close" id="closeCompletionButton" type="button" aria-label="Close application-ready dialog">×</button>
+      <button class="icon-button completion-close" id="closeCompletionButton" type="button" aria-label="Close application-submitted dialog">×</button>
       <div class="completion-icon" aria-hidden="true">✓</div>
-      <p class="eyebrow" id="completionEyebrow">Application approved</p>
-      <h2 id="completionTitle">Your application is ready</h2>
-      <p class="completion-lead" id="completionDescription">Nothing has been submitted. You’re in control of the final review and send.</p>
+      <p class="eyebrow" id="completionEyebrow">Application submitted</p>
+      <h2 id="completionTitle">Your application is submitted</h2>
+      <p class="completion-lead" id="completionDescription">Your application has been submitted in this prototype. Interview practice tailored to this role and your CV is now unlocked.</p>
       <div class="completion-summary" aria-label="Completed application summary">
         <div class="completion-stat"><strong id="completionSuggestionCount">0</strong><span>resume suggestions prepared</span></div>
-        <div class="completion-stat"><strong>Ready</strong><span>cover letter prepared</span></div>
+        <div class="completion-stat"><strong>Submitted</strong><span>application status</span></div>
         <div class="completion-stat"><strong id="completionGapCount">0</strong><span>unsupported requirements left out</span></div>
       </div>
       <div class="next-steps">
-        <h3>What to do next</h3>
+        <h3>Your next step is interview preparation</h3>
         <ol class="next-step-list">
-          <li><span>1</span><div>Review the formatting in your preferred resume template.</div></li>
-          <li><span>2</span><div>Copy the application package and make any final personal edits.</div></li>
-          <li><span>3</span><div>Submit through the employer’s site when you are ready.</div></li>
+          <li><span>1</span><div id="completionQuestionSource">Open questions generated from the target role and your verified CV.</div></li>
+          <li><span>2</span><div>Practise answers using the evidence you can confidently defend.</div></li>
+          <li><span>3</span><div>Complete the practice stage to unlock a live mock interview session with the company.</div></li>
         </ol>
       </div>
       <div class="completion-actions">
-        <button class="small-button" id="reviewDraftsButton" type="button">Review drafts</button>
-        <button class="journey-primary" id="copyPackageButton" type="button">Copy application package</button>
+        <button class="journey-primary" id="viewInterviewButton" type="button">Unlock mock interview questions</button>
       </div>
-      <p class="completion-status" id="completionCopyStatus" role="status"></p>
+      <p class="completion-status" id="completionCopyStatus" role="status">Practice preview available now</p>
+    </section>
+  </div>
+
+  <div class="completion-overlay hidden" id="interviewOverlay">
+    <section class="interview-dialog" role="dialog" aria-modal="true" aria-labelledby="interviewTitle" aria-describedby="interviewDescription">
+      <button class="icon-button completion-close" id="closeInterviewButton" type="button" aria-label="Close mock interview preview">×</button>
+      <p class="eyebrow">Mock interview teaser · tailored to JD + CV</p>
+      <h2 id="interviewTitle">Elena's Monzo interview preview</h2>
+      <p class="interview-lead" id="interviewDescription">These questions combine the target role with evidence from your uploaded CV. Use only examples you can defend in a real interview.</p>
+      <div class="unlock-track" aria-label="Interview unlock progress">
+        <div class="unlock-stage complete"><span>01 · Complete</span><strong>Application submitted</strong></div>
+        <div class="unlock-stage active"><span>02 · Unlocked</span><strong>Practice questions</strong></div>
+        <div class="unlock-stage"><span>03 · Next</span><strong>Live company session</strong></div>
+      </div>
+      <div class="interview-question-list" id="interviewQuestionList"></div>
+      <p class="interview-unlock-note">This preview is the first practice stage. Completing the full mock interview would unlock scheduling for a live session with the company.</p>
+      <div class="interview-actions">
+        <button class="small-button" id="finishInterviewPreviewButton" type="button">Back to submitted application</button>
+        <button class="journey-primary" id="startNewApplicationButton" type="button">Start another application</button>
+      </div>
     </section>
   </div>
 
@@ -1952,6 +2223,34 @@
         stage: "Senior",
         segment: "Primary persona",
         primary: true,
+        resume: {
+          fileName: "Elena_Rostova_Senior_Backend_Engineer_CV.pdf",
+          email: "elena.rostova@career-demo.example",
+          linkedIn: "linkedin.com/in/elena-rostova-demo",
+          headline: "Senior Backend Engineer · Distributed Systems & Payments",
+          summary: "Senior backend engineer with six years of progressive experience designing and improving resilient payment and commerce platforms. Combines hands-on Go and event-driven architecture expertise with technical leadership, incident readiness, delivery automation, and measurable service-quality improvements.",
+          impact: [
+            { metric: "42%", label: "lower peak API latency" },
+            { metric: "3.5x", label: "higher processing throughput" },
+            { metric: "73%", label: "faster release cycle" },
+            { metric: "43%", label: "lower median recovery time" }
+          ],
+          expertise: [
+            { title: "Architecture", items: "Go · distributed systems · low-latency APIs · microservices" },
+            { title: "Event & cloud platforms", items: "Kafka · Docker · AWS ECS · event-driven design" },
+            { title: "Engineering leadership", items: "Incident readiness · CI/CD · automated testing · data quality" }
+          ],
+          education: {
+            degree: "BSc (Hons) Computer Science",
+            institution: "University of Manchester",
+            period: "2016-2020",
+            development: "Ongoing professional development in distributed-systems design, incident leadership, and cloud-native delivery."
+          },
+          roles: {
+            "Northstar Payments": { title: "Senior Backend Engineer · Payments Platform", location: "London", summary: "Technical lead for performance, event architecture, and operational readiness across high-volume payment services." },
+            "Atlas Commerce": { title: "Backend Engineer · Commerce Platform", location: "London", summary: "Built delivery automation and quality controls for containerised commerce and data-processing services." }
+          }
+        },
         evidence: [
           { id: "ER-01", employer: "Northstar Payments", period: "2023-2026", skills: ["Go", "distributed systems", "low-latency APIs", "performance"], text: "Architected and deployed a high-throughput transaction-routing service in Go, reducing peak API latency from 350 ms to 200 ms (42%) during high-volume load events.", verified: true },
           { id: "ER-02", employer: "Northstar Payments", period: "2023-2026", skills: ["Kafka", "event-driven architecture", "microservices", "throughput"], text: "Refactored legacy REST microservices into a Kafka-based event-driven architecture, increasing data-processing throughput by 3.5x across 12 services.", verified: true },
@@ -2076,12 +2375,20 @@
       internalEmptyState: document.getElementById("internalEmptyState"),
       internalReviewContent: document.getElementById("internalReviewContent"),
       claimReviewList: document.getElementById("claimReviewList"),
+      cvIngestionTrace: document.getElementById("cvIngestionTrace"),
       gateGrid: document.getElementById("gateGrid"),
       completionOverlay: document.getElementById("completionOverlay"),
+      interviewOverlay: document.getElementById("interviewOverlay"),
       celebrationBurst: document.getElementById("celebrationBurst"),
       completionCopyStatus: document.getElementById("completionCopyStatus"),
       evidenceDrawer: document.getElementById("evidenceDrawer"),
       evidenceList: document.getElementById("evidenceList"),
+      loginScreen: document.getElementById("loginScreen"),
+      appHeader: document.getElementById("appHeader"),
+      appShell: document.getElementById("appShell"),
+      loginId: document.getElementById("loginId"),
+      loginPassword: document.getElementById("loginPassword"),
+      loginError: document.getElementById("loginError"),
       liveStatus: document.getElementById("liveStatus")
     };
 
@@ -2097,9 +2404,48 @@
     let pendingDemoView = demoParameters.get("demo") || demoParameters.get("tab");
     let currentView = demoParameters.get("view") === "internal" || ["coach", "operations", "sources"].includes(pendingDemoView) || demoParameters.get("profiles") === "open" ? "internal" : "candidate";
     let lastCompletionFocus = null;
+    let lastInterviewFocus = null;
+    let authenticatedRole = null;
+    let selectedLoginRole = "candidate";
+    let candidateHasLoggedIn = false;
 
     function getActiveProfile() {
       return candidateProfiles[activeProfileId];
+    }
+
+    function setLoginRole(role) {
+      selectedLoginRole = role === "admin" ? "admin" : "candidate";
+      document.querySelectorAll("[data-login-role]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.loginRole === selectedLoginRole));
+      });
+      const candidate = selectedLoginRole === "candidate";
+      document.getElementById("loginSubmitButton").textContent = candidate ? "Sign in as candidate" : "Sign in as admin";
+      elements.loginId.placeholder = "Enter user ID";
+      elements.loginPassword.placeholder = "*****";
+      elements.loginError.textContent = "";
+    }
+
+    function clearRoleDetails() {
+      elements.jobTitle.value = "";
+      elements.jobDescription.value = "";
+      document.getElementById("internalRoleContext").textContent = "No target role";
+      elements.jobDescriptionError.textContent = "";
+    }
+
+    function loadSampleRole() {
+      elements.jobTitle.value = sampleJob.title;
+      elements.jobDescription.value = sampleJob.description;
+      document.getElementById("internalRoleContext").textContent = sampleJob.title;
+      elements.jobDescriptionError.textContent = "";
+      elements.liveStatus.textContent = "Monzo demonstration role loaded.";
+    }
+
+    function updateSessionChrome() {
+      const profile = getActiveProfile();
+      const admin = authenticatedRole === "admin";
+      document.getElementById("sessionRoleLabel").textContent = admin ? "Admin · FuturePath" : `Candidate · ${profile.name.split(" ")[0]}`;
+      document.getElementById("headerProfileAvatar").textContent = admin ? "AD" : profile.initials;
+      document.getElementById("headerProfileAvatar").setAttribute("aria-label", admin ? "FuturePath administrator" : `${profile.name} profile`);
     }
 
     function normalize(value) {
@@ -2160,6 +2506,43 @@
         .replaceAll("'", "&#039;");
     }
 
+    function renderUploadedCv() {
+      const profile = getActiveProfile();
+      const resume = profile.resume || {
+        fileName: `${profile.name.replaceAll(" ", "_")}_CV.pdf`,
+        email: `${profile.id}@career-demo.example`,
+        headline: profile.role,
+        summary: `${profile.role} with verified experience prepared for role-specific application tailoring.`
+      };
+      const groupedExperience = profile.evidence.reduce((groups, evidence) => {
+        const key = `${evidence.employer}|${evidence.period}`;
+        if (!groups.has(key)) groups.set(key, { employer: evidence.employer, period: evidence.period, achievements: [] });
+        groups.get(key).achievements.push(evidence.text);
+        return groups;
+      }, new Map());
+      const skills = Array.from(new Set(profile.evidence.flatMap((evidence) => evidence.skills))).slice(0, 12);
+      document.getElementById("cvDialogTitle").textContent = `${profile.name}'s CV`;
+      document.getElementById("cvDocument").innerHTML = `
+        <header class="cv-name-row">
+          <div><h3>${escapeHtml(profile.name)}</h3><p>${escapeHtml(resume.headline || profile.role)}</p></div>
+          <span class="cv-file-badge">${escapeHtml(resume.fileName)}</span>
+        </header>
+        <div class="cv-contact"><span>${escapeHtml(profile.location)}</span><span>${escapeHtml(resume.email)}</span>${resume.linkedIn ? `<span>${escapeHtml(resume.linkedIn)}</span>` : ""}</div>
+        <section class="cv-section"><h4>Professional summary</h4><p>${escapeHtml(resume.summary)}</p></section>
+        ${resume.impact ? `<section class="cv-section"><h4>Selected career impact</h4><div class="cv-impact-grid">${resume.impact.map((item) => `<div class="cv-impact"><strong>${escapeHtml(item.metric)}</strong><span>${escapeHtml(item.label)}</span></div>`).join("")}</div></section>` : ""}
+        ${resume.expertise ? `<section class="cv-section"><h4>Senior engineering expertise</h4><div class="cv-expertise-grid">${resume.expertise.map((group) => `<div class="cv-expertise"><strong>${escapeHtml(group.title)}</strong><span>${escapeHtml(group.items)}</span></div>`).join("")}</div></section>` : `<section class="cv-section"><h4>Core skills</h4><div class="cv-skill-list">${skills.map((skill) => `<span>${escapeHtml(skill)}</span>`).join("")}</div></section>`}
+        <section class="cv-section"><h4>Experience</h4>${Array.from(groupedExperience.values()).map((group) => `
+          <div class="cv-role">
+            <div class="cv-role-head"><div class="cv-role-heading"><strong>${escapeHtml(resume.roles?.[group.employer]?.title || profile.role)}</strong><span>${escapeHtml(group.employer)}${resume.roles?.[group.employer]?.location ? ` · ${escapeHtml(resume.roles[group.employer].location)}` : ""}</span></div><span>${escapeHtml(group.period)}</span></div>
+            ${resume.roles?.[group.employer]?.summary ? `<p class="cv-role-summary">${escapeHtml(resume.roles[group.employer].summary)}</p>` : ""}
+            <ul>${group.achievements.map((achievement) => `<li>${escapeHtml(achievement)}</li>`).join("")}</ul>
+          </div>
+        `).join("")}</section>
+        ${resume.education ? `<section class="cv-section"><h4>Education & professional development</h4><div class="cv-education"><div><strong>${escapeHtml(resume.education.degree)}</strong><span>${escapeHtml(resume.education.institution)}</span><p>${escapeHtml(resume.education.development)}</p></div><span>${escapeHtml(resume.education.period)}</span></div></section>` : ""}
+        <p class="cv-footer">Synthetic senior-professional CV for product demonstration. CareerCrafter uses only the five confirmed achievements above when tailoring application content.</p>
+      `;
+    }
+
     function renderEvidenceList(options = {}) {
       const profile = getActiveProfile();
       const internal = options.internal ?? currentView === "internal";
@@ -2167,7 +2550,7 @@
           <article class="evidence-card" id="${evidence.id}">
             <div class="evidence-card-head">
               <strong>${internal ? `${evidence.id} · ` : ""}${escapeHtml(evidence.employer)} · ${escapeHtml(evidence.period)}</strong>
-              <span class="verified">Verified</span>
+              <span class="verified">${internal ? "Verified" : "Confirmed"}</span>
             </div>
             <p>${escapeHtml(evidence.text)}</p>
             <div class="tag-row">
@@ -2186,12 +2569,15 @@
           </article>
         `).join("");
       elements.evidenceList.innerHTML = `
-        <h3 class="subheading">${internal ? `${escapeHtml(profile.name)} · candidate evidence` : "Experience confirmed from your resume"}</h3>
+        <h3 class="subheading">${internal ? `${escapeHtml(profile.name)} · candidate evidence` : "Experience confirmed from your CV"}</h3>
         ${candidateCards}
         ${internal ? `<h3 class="subheading">FuturePath coaching knowledge</h3>${coachingCards}` : ""}
       `;
       document.getElementById("evidenceDrawerEyebrow").textContent = internal ? "Internal source library" : "Your verified experience";
       document.getElementById("evidenceDrawerTitle").textContent = internal ? `${profile.name}'s evidence and guidance` : "What CareerCrafter found in your resume";
+      document.getElementById("evidenceDrawerDescription").textContent = internal
+        ? "Candidate evidence and FuturePath guidance remain separate and auditable."
+        : "These confirmed achievements are the only experience CareerCrafter can use in your application.";
     }
 
     function renderProfileOptions() {
@@ -2213,8 +2599,6 @@
     function updateProfileUI() {
       const profile = getActiveProfile();
       document.getElementById("activeProfileAvatar").textContent = profile.initials;
-      document.getElementById("headerProfileAvatar").textContent = profile.initials;
-      document.getElementById("headerProfileAvatar").setAttribute("aria-label", `${profile.name} profile`);
       document.getElementById("profile-title").textContent = profile.name;
       document.getElementById("activeProfileSummary").textContent = `${profile.role} · ${profile.location}`;
       document.getElementById("profileEvidenceCount").textContent = `${profile.evidence.length} found`;
@@ -2226,6 +2610,7 @@
       document.getElementById("internalProfileSummary").textContent = `${profile.role} · ${profile.segment}`;
       document.getElementById("internalCandidateContext").textContent = `${profile.name} · ${profile.evidence.length} verified records`;
       document.getElementById("internalRoleContext").textContent = elements.jobTitle.value.trim() || "No target role";
+      updateSessionChrome();
       renderProfileOptions();
       renderEvidenceList({ internal: currentView === "internal" });
     }
@@ -2242,7 +2627,7 @@
       if (options.restoreFocus) elements.profileSwitcherButton.focus();
     }
 
-    function resetJourneyForProfile() {
+    function resetJourneyForProfile(options = {}) {
       analysisRunToken += 1;
       currentAnalysis = [];
       currentStep = 1;
@@ -2266,7 +2651,7 @@
       document.getElementById("step4Summary").textContent = "Final checks and optional coach review";
       resetCoachReview();
       updateJourney();
-      document.querySelector('[data-step-card="1"]').scrollIntoView({ behavior: "smooth", block: "start" });
+      if (options.scroll !== false) document.querySelector('[data-step-card="1"]').scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function selectProfile(profileId) {
@@ -2293,10 +2678,40 @@
       }
     }
 
+    function openCvPreview() {
+      lastFocusedElement = document.activeElement;
+      renderUploadedCv();
+      document.getElementById("cvOverlay").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeCvButton").focus();
+    }
+
+    function closeCvPreview() {
+      document.getElementById("cvOverlay").classList.add("hidden");
+      document.body.style.overflow = "";
+      lastFocusedElement?.focus();
+    }
+
     function closeEvidenceDrawer() {
       elements.evidenceDrawer.classList.add("hidden");
       document.body.style.overflow = "";
       lastFocusedElement?.focus();
+    }
+
+    function trapDialogFocus(event, container) {
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(container.querySelectorAll('button:not([disabled]), [href], input, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => !element.classList.contains("hidden"));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
     function renderRequirements(results) {
@@ -2471,6 +2886,7 @@
 
     function renderInternalReview(results) {
       const profile = getActiveProfile();
+      const resume = profile.resume || { fileName: `${profile.name.replaceAll(" ", "_")}_CV.pdf` };
       const suggestions = uniqueGroundedSuggestions(results);
       const blocked = results.filter((requirement) => requirement.status === "missing");
       const transferable = results.filter((requirement) => requirement.status === "transferable");
@@ -2481,6 +2897,15 @@
       document.getElementById("internalClaimsMetric").textContent = suggestions.length;
       document.getElementById("internalBlockedMetric").textContent = blocked.length;
       document.getElementById("internalEvidenceMetric").textContent = profile.evidence.length;
+      elements.cvIngestionTrace.innerHTML = `
+        <div class="ingestion-summary-grid" aria-label="CV evidence preparation status">
+          <article class="ingestion-status"><span>Source</span><strong>CV received</strong><small>${escapeHtml(resume.fileName)}</small></article>
+          <article class="ingestion-status"><span>Evidence</span><strong>${profile.evidence.length} confirmed achievements</strong><small>Employers, dates, skills, and measures extracted</small></article>
+          <article class="ingestion-status"><span>Privacy</span><strong>Candidate isolated</strong><small>Only ${escapeHtml(profile.name)}'s verified records are in scope</small></article>
+          <article class="ingestion-status"><span>Readiness</span><strong>Ready for retrieval</strong><small>Verified evidence is available to the grounding workflow</small></article>
+        </div>
+        <p class="ingestion-note">Detailed implementation telemetry remains in backend monitoring rather than this review screen.</p>
+      `;
       elements.internalEmptyState.classList.add("hidden");
       elements.internalReviewContent.classList.remove("hidden");
 
@@ -2521,8 +2946,8 @@
       if (coachReviewState === "pending") internalState.textContent = `Review requested by ${profile.name} · evidence package ready`;
       else if (coachReviewState === "coach-approved") internalState.textContent = "Coach approved · candidate final approval pending";
       else if (coachReviewState === "changes-requested") internalState.textContent = "Changes requested · returned to candidate";
-      else if (coachReviewState === "candidate-approved-reviewed") internalState.textContent = "Coach and candidate approved · ready for controlled export";
-      else if (coachReviewState === "candidate-approved-direct") internalState.textContent = "Candidate approved without coach review · ready for controlled export";
+      else if (coachReviewState === "candidate-approved-reviewed") internalState.textContent = "Coach verified · candidate submitted the application";
+      else if (coachReviewState === "candidate-approved-direct") internalState.textContent = "Candidate submitted without coach review";
       else internalState.textContent = "No review request yet";
     }
 
@@ -2538,13 +2963,59 @@
       currentView = view === "internal" ? "internal" : "candidate";
       elements.candidateSurface.classList.toggle("hidden", currentView !== "candidate");
       elements.internalSurface.classList.toggle("hidden", currentView !== "internal");
-      document.querySelectorAll("[data-view-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.viewMode === currentView)));
       closeProfileMenu();
       renderEvidenceList({ internal: currentView === "internal" });
       if (currentView === "internal" && currentAnalysis.length) renderInternalReview(currentAnalysis);
       if (currentView === "internal" && options.tab) activateInternalTab(options.tab);
       if (options.scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
       elements.liveStatus.textContent = currentView === "internal" ? "Internal Review opened." : `${getActiveProfile().name}'s candidate experience opened.`;
+    }
+
+    function startSession(role, options = {}) {
+      authenticatedRole = role === "admin" ? "admin" : "candidate";
+      elements.loginScreen.classList.add("hidden");
+      elements.appHeader.classList.remove("hidden");
+      elements.appShell.classList.remove("hidden");
+      elements.loginPassword.value = "";
+      elements.loginError.textContent = "";
+
+      if (authenticatedRole === "candidate") {
+        const returningFromAnotherProfile = activeProfileId !== "elena";
+        activeProfileId = "elena";
+        if (!candidateHasLoggedIn || returningFromAnotherProfile) {
+          if (!candidateHasLoggedIn) clearRoleDetails();
+          resetJourneyForProfile({ scroll: false });
+          candidateHasLoggedIn = true;
+        }
+        updateProfileUI();
+        switchProductView("candidate", { scroll: false });
+      } else {
+        if (!elements.jobDescription.value.trim()) loadSampleRole();
+        updateProfileUI();
+        switchProductView("internal", { scroll: false });
+        activateInternalTab(options.tab === "coach" ? "coach" : "operations");
+        if (!currentAnalysis.length) runInternalAnalysis();
+        else renderInternalReview(currentAnalysis);
+      }
+      updateSessionChrome();
+    }
+
+    function signOut() {
+      authenticatedRole = null;
+      closeProfileMenu();
+      elements.evidenceDrawer.classList.add("hidden");
+      elements.completionOverlay.classList.add("hidden");
+      elements.interviewOverlay.classList.add("hidden");
+      document.getElementById("cvOverlay").classList.add("hidden");
+      document.body.style.overflow = "";
+      elements.appHeader.classList.add("hidden");
+      elements.appShell.classList.add("hidden");
+      elements.loginScreen.classList.remove("hidden");
+      elements.loginId.value = "";
+      elements.loginPassword.value = "";
+      elements.loginError.textContent = "";
+      setLoginRole("candidate");
+      elements.loginId.focus();
     }
 
     function runInternalAnalysis() {
@@ -2554,24 +3025,6 @@
       currentStep = 2;
       updateJourney();
       showResults(requirements.map(classifyRequirement), { internalOnly: true });
-    }
-
-    function buildApplicationPackage() {
-      const profile = getActiveProfile();
-      const resumeSuggestions = Array.from(elements.resumeSuggestions.querySelectorAll('.suggestion:not([data-state="rejected"]) textarea'))
-        .map((textarea) => textarea.value.trim())
-        .filter(Boolean);
-      const coverLetter = document.getElementById("coverLetterDraft")?.value.trim() || "";
-      return [
-        profile.name,
-        elements.jobTitle.value.trim(),
-        "",
-        "RESUME SUGGESTIONS",
-        resumeSuggestions.map((suggestion) => `- ${suggestion}`).join("\n"),
-        "",
-        "COVER LETTER",
-        coverLetter
-      ].join("\n").trim();
     }
 
     function launchCelebration() {
@@ -2593,48 +3046,96 @@
       }, 1400);
     }
 
+    function getRoleContextName() {
+      const role = elements.jobTitle.value.trim();
+      if (!role) return "the target role";
+      const parts = role.split(/\s[-–—]\s/).map((part) => part.trim()).filter(Boolean);
+      return parts.length > 1 ? parts.at(-1) : role;
+    }
+
+    function renderMockInterviewQuestions() {
+      const profile = getActiveProfile();
+      const evidence = Object.fromEntries(profile.evidence.map((item) => [item.id, item]));
+      const missing = currentAnalysis.find((requirement) => requirement.status === "missing");
+      const questions = [
+        {
+          focus: "System design · JD + ER-01",
+          prompt: `At ${evidence["ER-01"]?.employer || "your previous employer"}, you reduced peak API latency from 350 ms to 200 ms. Walk us through the bottleneck, the Go architecture change, and how you validated the 42% improvement.`,
+          preparation: "Prepare: architecture choices, measurement method, trade-offs, and what you would improve next."
+        },
+        {
+          focus: "Event-driven systems · JD + ER-02",
+          prompt: "Your CV says you increased processing throughput 3.5x while moving 12 services to Kafka. How did you handle delivery guarantees, failure recovery, and rollout risk?",
+          preparation: "Prepare: event design, observability, migration sequence, and one difficult engineering decision."
+        },
+        {
+          focus: `Honest gap · JD + ${missing?.matches?.[0]?.id || "ER-03"}`,
+          prompt: `This role asks for ${missing?.label || "Kubernetes"}. Your CV shows Docker and AWS ECS, but not direct Kubernetes experience. How would you explain the transferable knowledge without overstating your background?`,
+          preparation: "Prepare: what transfers, what does not, and a specific plan to close the gap."
+        },
+        {
+          focus: "Leadership · JD + ER-05",
+          prompt: "You led a six-engineer incident-readiness programme and reduced median recovery time from 54 to 31 minutes. What changed in the team's operating model, and how did you gain adoption?",
+          preparation: "Prepare: your role, the intervention, resistance encountered, and the measured outcome."
+        }
+      ];
+      document.getElementById("interviewTitle").textContent = `${profile.name.split(" ")[0]}'s ${getRoleContextName()} interview preview`;
+      document.getElementById("interviewQuestionList").innerHTML = questions.map((question, index) => `
+        <article class="interview-question">
+          <span class="question-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+          <div class="question-content"><span>${escapeHtml(question.focus)}</span><strong>${escapeHtml(question.prompt)}</strong><p>${escapeHtml(question.preparation)}</p></div>
+        </article>
+      `).join("");
+    }
+
     function showCompletionMoment(coachReviewed) {
       const suggestions = uniqueGroundedSuggestions(currentAnalysis).length;
       const gaps = currentAnalysis.filter((requirement) => requirement.status === "missing").length;
       lastCompletionFocus = document.activeElement;
-      document.getElementById("completionEyebrow").textContent = coachReviewed ? "Coach review complete" : "Application approved";
+      document.getElementById("completionEyebrow").textContent = coachReviewed ? "Coach-verified submission" : "Application submitted";
       document.getElementById("completionSuggestionCount").textContent = suggestions;
       document.getElementById("completionGapCount").textContent = gaps;
-      elements.completionCopyStatus.textContent = "";
+      document.getElementById("completionQuestionSource").textContent = `Open questions generated from ${getRoleContextName()} and your verified CV.`;
+      elements.completionCopyStatus.textContent = "Practice preview available now";
       elements.completionOverlay.classList.remove("hidden");
       document.body.style.overflow = "hidden";
       launchCelebration();
-      document.getElementById("copyPackageButton").focus();
+      document.getElementById("viewInterviewButton").focus();
     }
 
-    function closeCompletionMoment() {
+    function closeCompletionMoment(options = {}) {
       elements.completionOverlay.classList.add("hidden");
       elements.celebrationBurst.classList.add("hidden");
       elements.celebrationBurst.innerHTML = "";
       document.body.style.overflow = "";
-      lastCompletionFocus?.focus();
+      if (options.restoreFocus !== false) lastCompletionFocus?.focus();
     }
 
-    async function copyApplicationPackage() {
-      const packageText = buildApplicationPackage();
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(packageText);
-        } else {
-          const fallback = document.createElement("textarea");
-          fallback.value = packageText;
-          fallback.setAttribute("readonly", "");
-          fallback.style.position = "fixed";
-          fallback.style.opacity = "0";
-          document.body.appendChild(fallback);
-          fallback.select();
-          if (!document.execCommand("copy")) throw new Error("Copy failed");
-          fallback.remove();
-        }
-        elements.completionCopyStatus.textContent = "Copied. Paste the package into your resume document when ready.";
-      } catch {
-        elements.completionCopyStatus.textContent = "Automatic copy was blocked. Review the drafts and copy them manually.";
-      }
+    function openMockInterview() {
+      lastInterviewFocus = document.getElementById("candidateApproveButton");
+      renderMockInterviewQuestions();
+      closeCompletionMoment({ restoreFocus: false });
+      elements.interviewOverlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeInterviewButton").focus();
+      elements.liveStatus.textContent = "Four mock interview questions unlocked from the target role and Elena's CV.";
+    }
+
+    function closeMockInterview() {
+      elements.interviewOverlay.classList.add("hidden");
+      document.body.style.overflow = "";
+      lastInterviewFocus?.focus();
+    }
+
+    function startNewApplication() {
+      elements.interviewOverlay.classList.add("hidden");
+      clearRoleDetails();
+      resetJourneyForProfile({ scroll: false });
+      updateProfileUI();
+      switchProductView("candidate", { scroll: false });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      elements.liveStatus.textContent = "A new application is ready. Add a target role or use the sample role.";
+      document.getElementById("jobTitle").focus();
     }
 
     function renderGapBanner(results) {
@@ -2661,7 +3162,7 @@
           ? "complete"
           : step > highestUnlockedStep ? "locked" : step === currentStep ? "active" : step < currentStep ? "complete" : "available";
         button.dataset.state = state;
-        button.disabled = step > highestUnlockedStep;
+        button.disabled = step > highestUnlockedStep || (applicationFinalized && step < 4);
         button.setAttribute("aria-current", step === currentStep ? "step" : "false");
       });
 
@@ -2671,8 +3172,8 @@
         card.dataset.state = state;
         const toggle = card.querySelector("[data-step-toggle]");
         const status = card.querySelector("[data-step-state]");
-        toggle.disabled = state === "active";
-        toggle.textContent = state === "active" ? "Current" : "Review";
+        toggle.disabled = state === "active" || (applicationFinalized && step < 4);
+        toggle.textContent = applicationFinalized && step < 4 ? "Submitted" : state === "active" ? "Current" : "Review";
         toggle.setAttribute("aria-expanded", String(state === "active"));
         status.textContent = step === 4 && applicationFinalized
           ? "Completed"
@@ -2682,6 +3183,7 @@
 
     function goToStep(step, options = {}) {
       if (step < 1 || step > highestUnlockedStep) return;
+      if (applicationFinalized && step < 4) return;
       currentStep = step;
       updateJourney();
       const card = document.querySelector(`[data-step-card="${step}"]`);
@@ -2702,9 +3204,11 @@
       document.getElementById("requestCoachButton").classList.remove("hidden");
       document.getElementById("coachApproveButton").classList.add("hidden");
       document.getElementById("coachChangesButton").classList.add("hidden");
-      document.getElementById("candidateApproveButton").textContent = "Approve application";
+      document.getElementById("candidateApproveButton").textContent = "Submit application";
       document.getElementById("candidateApproveButton").classList.remove("hidden");
       document.getElementById("candidateApproveButton").disabled = false;
+      document.getElementById("backToDraftsButton").classList.remove("hidden");
+      document.getElementById("submissionBoundaryCopy").textContent = "Nothing is submitted automatically.";
       document.getElementById("step4Summary").textContent = "Final checks and optional coach review";
       updateCoachControls();
     }
@@ -2804,16 +3308,25 @@
       }, 420);
     }
 
-    document.getElementById("loadPresetButton").addEventListener("click", () => {
-      elements.jobTitle.value = sampleJob.title;
-      elements.jobDescription.value = sampleJob.description;
-      document.getElementById("internalRoleContext").textContent = sampleJob.title;
-      elements.jobDescriptionError.textContent = "";
-      elements.liveStatus.textContent = "Monzo demonstration role loaded.";
+    document.getElementById("loadPresetButton").addEventListener("click", loadSampleRole);
+    document.querySelectorAll("[data-login-role]").forEach((button) => {
+      button.addEventListener("click", () => setLoginRole(button.dataset.loginRole));
     });
-    document.querySelectorAll("[data-view-mode]").forEach((button) => {
-      button.addEventListener("click", () => switchProductView(button.dataset.viewMode));
+    document.getElementById("loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const userId = elements.loginId.value.trim().toLowerCase();
+      const password = elements.loginPassword.value.toLowerCase();
+      const valid = selectedLoginRole === "candidate"
+        ? userId === "elena" && password === "elena"
+        : userId === "admin" && password === "admin";
+      if (!valid) {
+        elements.loginError.textContent = "Incorrect user ID or password.";
+        elements.loginPassword.focus();
+        return;
+      }
+      startSession(selectedLoginRole);
     });
+    document.getElementById("signOutButton").addEventListener("click", signOut);
     document.querySelectorAll("[data-internal-tab]").forEach((button) => {
       button.addEventListener("click", () => activateInternalTab(button.dataset.internalTab));
     });
@@ -2842,6 +3355,14 @@
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".profile-switcher")) closeProfileMenu();
     });
+    document.getElementById("viewCvButton").addEventListener("click", openCvPreview);
+    document.getElementById("closeCvButton").addEventListener("click", closeCvPreview);
+    document.getElementById("cvOverlay").addEventListener("click", (event) => {
+      if (event.target.id === "cvOverlay") closeCvPreview();
+    });
+    document.getElementById("cvOverlay").addEventListener("keydown", (event) => {
+      trapDialogFocus(event, document.getElementById("cvOverlay"));
+    });
     document.getElementById("viewEvidenceButton").addEventListener("click", () => openEvidenceDrawer());
     document.getElementById("closeEvidenceButton").addEventListener("click", closeEvidenceDrawer);
     elements.evidenceDrawer.addEventListener("click", (event) => {
@@ -2849,7 +3370,8 @@
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
-      if (!elements.evidenceDrawer.classList.contains("hidden")) closeEvidenceDrawer();
+      if (!document.getElementById("cvOverlay").classList.contains("hidden")) closeCvPreview();
+      else if (!elements.evidenceDrawer.classList.contains("hidden")) closeEvidenceDrawer();
       else if (!elements.profileMenu.classList.contains("hidden")) closeProfileMenu({ restoreFocus: true });
     });
     elements.analyzeButton.addEventListener("click", runAnalysis);
@@ -2893,16 +3415,16 @@
     });
     document.getElementById("coachApproveButton").addEventListener("click", () => {
       coachReviewState = "coach-approved";
-      document.getElementById("coachState").textContent = "Coach review complete · your final approval is required";
-      document.getElementById("step4Summary").textContent = "Coach verified · candidate approval required";
-      document.getElementById("candidateApproveButton").textContent = "Final approval";
+      document.getElementById("coachState").textContent = "Coach review complete · ready for your submission";
+      document.getElementById("step4Summary").textContent = "Coach verified · candidate submission required";
+      document.getElementById("candidateApproveButton").textContent = "Submit application";
       document.getElementById("candidateApproveButton").classList.remove("hidden");
       updateCoachControls();
     });
     document.getElementById("coachChangesButton").addEventListener("click", () => {
       coachReviewState = "changes-requested";
-      document.getElementById("coachState").textContent = "Coach requested a factual clarification · export remains blocked";
-      document.getElementById("step4Summary").textContent = "Changes requested · export blocked";
+      document.getElementById("coachState").textContent = "Coach requested a factual clarification · submission remains blocked";
+      document.getElementById("step4Summary").textContent = "Changes requested · submission blocked";
       document.getElementById("requestCoachButton").classList.remove("hidden");
       document.getElementById("requestCoachButton").textContent = "Resubmit after edits";
       updateCoachControls();
@@ -2916,26 +3438,29 @@
       coachReviewState = coachReviewed ? "candidate-approved-reviewed" : "candidate-approved-direct";
       applicationFinalized = true;
       document.getElementById("coachState").textContent = coachReviewed
-        ? "Coach review complete · you approved the final wording"
-        : "You approved the final wording";
+        ? "Coach review complete · application submitted"
+        : "Application submitted";
       document.getElementById("step4Summary").textContent = coachReviewed
-        ? "Coach checked · you approved · ready to export"
-        : "You approved · ready to export";
+        ? "Coach checked · application submitted · interview practice unlocked"
+        : "Application submitted · interview practice unlocked";
       updateJourney();
       document.getElementById("requestCoachButton").classList.add("hidden");
-      document.getElementById("candidateApproveButton").textContent = "View next steps";
+      document.getElementById("candidateApproveButton").textContent = "View submission";
       document.getElementById("candidateApproveButton").disabled = false;
-      elements.liveStatus.textContent = "Final candidate approval recorded.";
+      document.getElementById("backToDraftsButton").classList.add("hidden");
+      document.getElementById("submissionBoundaryCopy").textContent = "Application submitted in this prototype. Draft editing is now closed.";
+      elements.liveStatus.textContent = "Application submitted. Mock interview practice unlocked.";
       updateCoachControls();
       showCompletionMoment(coachReviewed);
     });
     document.getElementById("closeCompletionButton").addEventListener("click", closeCompletionMoment);
-    document.getElementById("reviewDraftsButton").addEventListener("click", () => {
-      closeCompletionMoment();
-      switchProductView("candidate", { scroll: false });
-      goToStep(3);
+    document.getElementById("viewInterviewButton").addEventListener("click", openMockInterview);
+    document.getElementById("closeInterviewButton").addEventListener("click", closeMockInterview);
+    document.getElementById("finishInterviewPreviewButton").addEventListener("click", closeMockInterview);
+    document.getElementById("startNewApplicationButton").addEventListener("click", startNewApplication);
+    elements.interviewOverlay.addEventListener("click", (event) => {
+      if (event.target === elements.interviewOverlay) closeMockInterview();
     });
-    document.getElementById("copyPackageButton").addEventListener("click", copyApplicationPackage);
     elements.completionOverlay.addEventListener("click", (event) => {
       if (event.target === elements.completionOverlay) closeCompletionMoment();
     });
@@ -2958,6 +3483,14 @@
         first.focus();
       }
     });
+    elements.interviewOverlay.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMockInterview();
+        return;
+      }
+      trapDialogFocus(event, elements.interviewOverlay);
+    });
 
     const liquidGlassSelector = [
       ".app-header",
@@ -2967,6 +3500,8 @@
       ".internal-tabs",
       ".profile-menu",
       ".drawer",
+      ".cv-dialog",
+      ".interview-dialog",
       ".completion-card",
       ".status-chip",
       ".primary-button",
@@ -3007,13 +3542,22 @@
       surface.style.setProperty("--lg-y", "8%");
     });
 
-    elements.jobDescription.value = sampleJob.description;
     updateProfileUI();
     updateJourney();
-    activateInternalTab("coach");
-    switchProductView(currentView, { scroll: false });
-    if (demoParameters.get("profiles") === "open") window.setTimeout(openProfileMenu, 120);
-    if (demoParameters.get("autorun") === "1" || demoParameters.has("demo")) window.setTimeout(runAnalysis, 120);
+    activateInternalTab("operations");
+    setLoginRole("candidate");
+
+    const requestedRole = demoParameters.get("role");
+    const bypassLogin = ["candidate", "admin"].includes(requestedRole) || demoParameters.get("autorun") === "1" || demoParameters.has("demo") || demoParameters.has("view");
+    if (bypassLogin) {
+      const internalDemo = requestedRole === "admin" || currentView === "internal";
+      startSession(internalDemo ? "admin" : "candidate", { tab: pendingDemoView === "coach" ? "coach" : "operations" });
+      if (!internalDemo && (demoParameters.get("autorun") === "1" || demoParameters.has("demo"))) {
+        loadSampleRole();
+        window.setTimeout(runAnalysis, 120);
+      }
+      if (demoParameters.get("profiles") === "open") window.setTimeout(openProfileMenu, 120);
+    }
   </script>
 </body>
 </html>
