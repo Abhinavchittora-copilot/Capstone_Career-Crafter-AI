@@ -38,6 +38,7 @@ Then open `http://127.0.0.1:8765/`.
 
 - `index.html` - complete interactive prototype, including styles, data, and behavior
 - `assets/preview.png` - current Candidate-view preview
+- `assets/favicon.png` - CareerCrafter browser icon
 
 ## Capstone scope
 
