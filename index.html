@@ -3059,22 +3059,22 @@
       const missing = currentAnalysis.find((requirement) => requirement.status === "missing");
       const questions = [
         {
-          focus: "System design · JD + ER-01",
+          focus: "System design · Based on your CV",
           prompt: `At ${evidence["ER-01"]?.employer || "your previous employer"}, you reduced peak API latency from 350 ms to 200 ms. Walk us through the bottleneck, the Go architecture change, and how you validated the 42% improvement.`,
           preparation: "Prepare: architecture choices, measurement method, trade-offs, and what you would improve next."
         },
         {
-          focus: "Event-driven systems · JD + ER-02",
+          focus: "Event-driven systems · Based on your CV",
           prompt: "Your CV says you increased processing throughput 3.5x while moving 12 services to Kafka. How did you handle delivery guarantees, failure recovery, and rollout risk?",
           preparation: "Prepare: event design, observability, migration sequence, and one difficult engineering decision."
         },
         {
-          focus: `Honest gap · JD + ${missing?.matches?.[0]?.id || "ER-03"}`,
+          focus: "Honest gap · Role requirement",
           prompt: `This role asks for ${missing?.label || "Kubernetes"}. Your CV shows Docker and AWS ECS, but not direct Kubernetes experience. How would you explain the transferable knowledge without overstating your background?`,
           preparation: "Prepare: what transfers, what does not, and a specific plan to close the gap."
         },
         {
-          focus: "Leadership · JD + ER-05",
+          focus: "Leadership · Based on your CV",
           prompt: "You led a six-engineer incident-readiness programme and reduced median recovery time from 54 to 31 minutes. What changed in the team's operating model, and how did you gain adoption?",
           preparation: "Prepare: your role, the intervention, resistance encountered, and the measured outcome."
         }
